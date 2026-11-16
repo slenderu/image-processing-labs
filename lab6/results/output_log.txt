@@ -1,0 +1,106 @@
+Lab 6 run started 2026-11-12 22:32:24   numpy 2.5.2   lab6.py hash f02a53dea64f3407
+RNG: numpy.random.default_rng (PCG64); data seed 0; random starts use default_rng(s), s=0..4
+
+==============================================================================
+Step 4: data (D1)
+==============================================================================
+  [cache] loading results/data/step4_data.npz (generated once, reused)
+  y shape (500, 2), label counts [187, 198, 115], first three samples ['[-1.4724, -1.6684]', '[2.1547, 2.6398]', '[-3.1745, -1.7697]']
+
+==============================================================================
+Step 7: checks (D4) and checks of the D10 functions
+==============================================================================
+  e_step: rows sum to 1 (incl. far point)        PASS  max_abs_rowsum_error=1.776e-15, far_point=(1000,1000), P_far=[1.0000, 0.0000, 0.0000], direct_eval_at_far_point=[nan, nan, nan], M1_all_ones=True
+  m_step: hard labels reproduce labeled ML (5)   PASS  max_abs_err_weights=0.000e+00, max_abs_err_means=1.776e-15, max_abs_err_covariances=7.772e-15, weights_sum_minus_1=0.0e+00
+  log_likelihood: M=1 equals direct Gaussian sum PASS  max_rel_err_over_3_cases=1.832e-16, example_direct=-2139.148185, example_ours=-2139.148185, perm_invariance_diff=0.0e+00
+  run_em: log likelihood nondecreasing (Step 8)  PASS  largest_decrease=0.000e+00, smallest_increment=1.211e-02, num_values=21
+  run_em: started at truth, stays near truth     PASS  max_abs_dev_weights=0.0414, max_abs_dev_means=0.0899, max_abs_dev_covariances=0.2299, ll_at_truth=-1865.2085, ll_after_20=-1858.2423, largest_decrease=0.000e+00, tolerance=weights<0.05, means<0.25, cov<0.25
+  mdl: penalty = 0.5*(6M-1)*log(1000), param-free PASS  L3=17, penalty_M3=58.715920, err_true_params=4.3e-14, err_init_params=-1.8e-13
+  merge_closest: invariants (synthetic M=5)      PASS  merged_pair=(1, 3), d_identical=2.2e-14, min_d=2.212e-14, moment1_err=0.0e+00, moment2_err=2.2e-16, others_unchanged=True
+  estimate_order: invariants (small run M_o=4, 3 its) PASS  history_len=15, expected=15, within_order_nonincreasing=True
+  all checks passed
+
+==============================================================================
+Step 8: M = 3, initial means = first three samples (D5, D6, D7)
+==============================================================================
+  initial means: [-1.4724, -1.6684] [2.1547, 2.6398] [-3.1745, -1.7697]
+  [cache] reusing results/runs/step8.pkl (computed 2026-11-12 22:31:14)
+  iter  1  cost 1908.844010  decrease 586.111925
+  iter  2  cost 1906.848801  decrease 1.995209
+  iter  3  cost 1906.564705  decrease 0.284095
+  iter  4  cost 1906.497988  decrease 0.066718
+  iter  5  cost 1906.472419  decrease 0.025569
+  iter  6  cost 1906.455666  decrease 0.016753
+  iter  7  cost 1906.441020  decrease 0.014646
+  iter  8  cost 1906.427009  decrease 0.014011
+  iter  9  cost 1906.413290  decrease 0.013719
+  iter 10  cost 1906.399774  decrease 0.013517
+  iter 11  cost 1906.386431  decrease 0.013343
+  iter 12  cost 1906.373250  decrease 0.013181
+  iter 13  cost 1906.360222  decrease 0.013027
+  iter 14  cost 1906.347342  decrease 0.012880
+  iter 15  cost 1906.334605  decrease 0.012738
+  iter 16  cost 1906.322004  decrease 0.012601
+  iter 17  cost 1906.309534  decrease 0.012470
+  iter 18  cost 1906.297190  decrease 0.012344
+  iter 19  cost 1906.284965  decrease 0.012225
+  iter 20  cost 1906.272854  decrease 0.012111
+  cost decrease at iteration 20: 0.0121112 -> still decreasing: True
+  matching (true k -> estimated j): {0: 0, 1: 2, 2: 1}  total mean distance 8.3042
+  true 0 <-> est 0: pi 0.400 vs 0.2385 | mu [2.0000, 2.0000] vs [-1.5509, -2.0592] | R [[1.0000, 0.1000], [0.1000, 1.0000]] vs [[0.7621, -0.0498], [-0.0498, 0.8808]]
+  true 1 <-> est 2: pi 0.400 vs 0.1580 | mu [-2.0000, -2.0000] vs [-2.6971, -1.9093] | R [[1.0000, -0.1000], [-0.1000, 1.0000]] vs [[0.5603, 0.2025], [0.2025, 0.9970]]
+  true 2 <-> est 1: pi 0.200 vs 0.6035 | mu [5.5000, 2.0000] vs [3.2926, 2.0545] | R [[1.0000, 0.2000], [0.2000, 0.5000]] vs [[3.9484, 0.1471], [0.1471, 0.7591]]
+  D7: hard-label disagreement with true labels (nearest-mean matching, as required): 305 / 500 = 0.6100
+  D7 (context): smallest disagreement over all 6 label permutations: 0.3900
+
+==============================================================================
+Step 9: five random starts, M = 3 (D8, D9)
+==============================================================================
+  prediction on file: results/D8_prediction_AI.md
+  seed 0: idx=[317, 255, 423]
+  [cache] reusing results/runs/step9_seed0.pkl (computed 2026-11-12 22:31:16)
+    final cost 1858.707466   matched mean distance 0.3798   weights [0.4003, 0.3462, 0.2535]
+  seed 1: idx=[255, 235, 377]
+  [cache] reusing results/runs/step9_seed1.pkl (computed 2026-11-12 22:31:16)
+    final cost 1858.273429   matched mean distance 0.2733   weights [0.3554, 0.2443, 0.4002]
+  seed 2: idx=[130, 54, 417]
+  [cache] reusing results/runs/step9_seed2.pkl (computed 2026-11-12 22:31:16)
+    final cost 1907.424010   matched mean distance 8.0867   weights [0.1845, 0.2119, 0.6036]
+  seed 3: idx=[42, 89, 404]
+  [cache] reusing results/runs/step9_seed3.pkl (computed 2026-11-12 22:31:16)
+    final cost 1858.242279   matched mean distance 0.2395   weights [0.3586, 0.2412, 0.4002]
+  seed 4: idx=[361, 440, 470]
+  [cache] reusing results/runs/step9_seed4.pkl (computed 2026-11-12 22:31:16)
+    final cost 1859.158689   matched mean distance 0.1538   weights [0.3744, 0.3998, 0.2258]
+  prediction (not all reach Step 8 cost) was RIGHT; differences vs Step 8: {0: -47.5654, 1: -47.9994, 2: 1.1512, 3: -48.0306, 4: -47.1142}
+
+==============================================================================
+Step 10: order estimation by merging, M_o = 9 (D11, D12)
+==============================================================================
+  [cache] reusing results/runs/step10_estimate_order.pkl (computed 2026-11-12 22:31:18)
+  M=9  MDL 2030.0631  cost 1847.0076  penalty 183.0555  min weight 0.0880  largest decrease 0.00e+00   merge pair (1, 7)
+  M=8  MDL 2005.7335  cost 1843.4013  penalty 162.3322  min weight 0.0744  largest decrease 0.00e+00   merge pair (1, 5)
+  M=7  MDL 1982.7465  cost 1841.1376  penalty 141.6090  min weight 0.0568  largest decrease 0.00e+00   merge pair (3, 4)
+  M=6  MDL 1966.6121  cost 1845.7264  penalty 120.8857  min weight 0.0500  largest decrease 0.00e+00   merge pair (0, 5)
+  M=5  MDL 1947.2561  cost 1847.0936  penalty 100.1625  min weight 0.0396  largest decrease 0.00e+00   merge pair (0, 2)
+  M=4  MDL 1932.1793  cost 1852.7401  penalty 79.4392  min weight 0.0793  largest decrease 0.00e+00   merge pair (1, 3)
+  M=3  MDL 1916.9582  cost 1858.2423  penalty 58.7159  min weight 0.2414  largest decrease 0.00e+00   merge pair (1, 2)
+  M=2  MDL 1946.5221  cost 1908.5294  penalty 37.9927  min weight 0.3969  largest decrease 0.00e+00   merge pair (0, 1)
+  M=1  MDL 2156.4176  cost 2139.1482  penalty 17.2694  min weight 1.0000  largest decrease 0.00e+00
+  M_hat = 3 (true M = 3)
+
+==============================================================================
+Step 11: merge-search M = 3 model vs Step 8/9 M = 3 fits
+==============================================================================
+  merge search (M=3)     cost 1858.2423  (+0.0000 vs merge)
+  Step 8                 cost 1906.2729  (+48.0306 vs merge)
+  Step 9 seed 0          cost 1858.7075  (+0.4652 vs merge)
+  Step 9 seed 1          cost 1858.2734  (+0.0312 vs merge)
+  Step 9 seed 2          cost 1907.4240  (+49.1817 vs merge)
+  Step 9 seed 3          cost 1858.2423  (+0.0000 vs merge)
+  Step 9 seed 4          cost 1859.1587  (+0.9164 vs merge)
+  merge-search M=3: matched mean distance 0.2413, disagreement 0.0280
+
+  largest log-likelihood decrease over all 15 EM runs: 0.000e+00 (step8)
+
+Done in 3.3 s. Outputs in results
