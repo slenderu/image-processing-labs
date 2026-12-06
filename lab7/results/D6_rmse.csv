@@ -1,0 +1,5 @@
+image,rmse_vs_clean
+noisy,0.050176
+sample,0.048595
+posterior_mean,0.031945
+map,0.031883

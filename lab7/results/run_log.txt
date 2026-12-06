@@ -1,0 +1,130 @@
+Lab 7 run: seed 0, device cpu, dtype torch.float64, torch 2.14.1+cu130, threads 4
+[checks] reusing cached result (results/cache/checks.pt)
+
+=== Module 1: GMRF prior samples (Gibbs) ===
+[gmrf_prior_sx0.01] reusing cached result (results/cache/gmrf_prior_sx0.01.pt)
+[gmrf_prior_sx0.05] reusing cached result (results/cache/gmrf_prior_sx0.05.pt)
+[gmrf_prior_sx0.2] reusing cached result (results/cache/gmrf_prior_sx0.2.pt)
+max |x(sigma)/sigma - x(0.05)/0.05| over the three runs: 2.66e-15
+saved results/D1_gmrf_prior_samples.png
+  D1 sigma_x=0.01: removed mean +0.00104, display range [-0.06620, +0.06363], std 0.01575, std of horizontal neighbor difference 0.01386
+  D1 sigma_x=0.05: removed mean +0.00519, display range [-0.33099, +0.31817], std 0.07876, std of horizontal neighbor difference 0.06932
+  D1 sigma_x=0.2: removed mean +0.02075, display range [-1.32395, +1.27266], std 0.31504, std of horizontal neighbor difference 0.27729
+saved results/D2_mean_std_vs_sweep.png
+  D2: {"mean_at": [{"sweep": 50, "mean": 0.001043914385271801}, {"sweep": 100, "mean": 0.005376933354454247}, {"sweep": 200, "mean": 0.0051879143804021135}, {"sweep": 300, "mean": 0.015299062681380182}, {"sweep": 400, "mean": 0.013780205543062977}, {"sweep": 500, "mean": 0.010106920875076026}], "std_at": [{"sweep": 50, "std": 0.07416787504429467}, {"sweep": 100, "std": 0.07780499560695996}, {"sweep": 200, "std": 0.07876077695899435}, {"sweep": 300, "std": 0.08089604805855762}, {"sweep": 400, "std": 0.08055456105092318}, {"sweep": 500, "std": 0.08151836151578941}], "mean_range": [-0.0011727053199047642, 0.016853863552350974], "mean_abs_change_last_100": 0.003673284667986951, "std_rel_change_200_to_500": 0.035012155329939905, "std_rel_change_400_to_500": 0.011964567273316228, "std_last100_mean": 0.0812544622478896, "std_last100_sd": 0.0005832260902077931, "energy_last100_mean": 32732.852891834467, "energy_expected_half_N": 32767.5}
+
+=== Module 2: QGGMRF prior samples (Metropolis) ===
+[qggmrf_prop0.002] reusing cached result (results/cache/qggmrf_prop0.002.pt)
+[qggmrf_prop0.02] reusing cached result (results/cache/qggmrf_prop0.02.pt)
+[qggmrf_prop0.2] reusing cached result (results/cache/qggmrf_prop0.2.pt)
+  sigma_prop=0.002: {"accept_mean": 0.9928274027506511, "accept_last100": 0.9922294616699219, "energy_final": 15525.39077046088, "energy_last50_mean": 14788.37299028682, "energy_at_50": 5278.500449735502, "energy_at_100": 8190.578924475491, "energy_rel_change_last100": 0.25642312181600957, "horiz_diff_std": 0.042683801214378585}
+  sigma_prop=0.02: {"accept_mean": 0.9097918192545573, "accept_last100": 0.9104374694824219, "energy_final": 50590.28698633207, "energy_last50_mean": 50600.525841619965, "energy_at_50": 43740.06042699813, "energy_at_100": 48602.131585605835, "energy_rel_change_last100": 0.005535317138313589, "horiz_diff_std": 0.10664904532236326}
+  sigma_prop=0.2: {"accept_mean": 0.4053154500325521, "accept_last100": 0.4080674743652344, "energy_final": 51855.24904863862, "energy_last50_mean": 52037.632890578694, "energy_at_50": 51717.37349456642, "energy_at_100": 51762.26070284381, "energy_rel_change_last100": 0.0046023928982669784, "horiz_diff_std": 0.10877392268092245}
+  best sigma_prop = 0.2
+saved results/D3_qggmrf_samples.png
+saved results/D4_energy_vs_sweep.png
+  D5: {"gmrf_range": [-0.3309862976002328, 0.31816517060236393], "qggmrf_range": [-0.6218502859575844, 0.5841468075241237], "gmrf_std": 0.07876137786291217, "qggmrf_std": 0.11698221307179617, "gmrf_diff_std": 0.06932342906654834, "qggmrf_diff_std": 0.10877392268092245, "gmrf_diff_kurtosis": 3.011415594176589, "qggmrf_diff_kurtosis": 3.6114675338722617, "gmrf_frac_diff_gt_3std": 0.002588848039215686, "qggmrf_frac_diff_gt_3std": 0.005407475490196078, "qggmrf_sigma_prop": 0.2}
+saved results/D5_gmrf_vs_qggmrf.png
+
+=== Module 3: posterior sampling (Gibbs) ===
+[posterior_7a] reusing cached result (results/cache/posterior_7a.pt)
+[posterior_8a] reusing cached result (results/cache/posterior_8a.pt)
+[map_lab3] reusing cached result (results/cache/map_lab3.pt)
+  D6: {
+ "rmse_noisy": 0.050176121505033706,
+ "rmse_sample": 0.04859459973125617,
+ "rmse_posterior_mean": 0.0319454712634502,
+ "rmse_map": 0.03188291921167922,
+ "rmse_map_vs_posterior_mean": 0.001908684692652586,
+ "mean_posterior_variance": 0.0013130086459213403,
+ "predicted_rmse_sample": 0.04826519639843812,
+ "horiz_diff_std": {
+  "clean": 0.044472876647779123,
+  "sample": 0.06652163374371109,
+  "posterior_mean": 0.045480977317229464,
+  "map": 0.04540539756908317
+ },
+ "energy": {
+  "sample": 60909.52558278339,
+  "posterior_mean": 28213.35201559256,
+  "map": 28127.756732644822
+ },
+ "map_cost_lab3_first_last": [
+  51318.54504860545,
+  28127.756732644826
+ ],
+ "map_rel_cost_change_last_iter": 0.0,
+ "chain_7a_equals_chain_8a_from_y_max_energy_diff": 0.0
+}
+saved results/D6_denoising_images.png
+saved results/D6_rmse.csv
+  D7: {
+ "exact": {
+  "interior": 0.036187131006525194,
+  "side": 0.039523022859667654,
+  "corner": 0.04266889260482153,
+  "one_in_side": 0.03624841898776823,
+  "one_in_corner": 0.03631115974102237
+ },
+ "mc_min": 0.030939051229278848,
+ "mc_max": 0.044179433573758725,
+ "mc_interior_mean": 0.03615980237113497,
+ "mc_interior_rel_sd": 0.03538225318748979,
+ "mc_side_mean": 0.0394540010347561,
+ "mc_corner_mean": 0.041257007330322434,
+ "corr_std_with_abs_gradient_interior": -0.002867550495253184,
+ "display_range": [
+  0.030939051229278848,
+  0.044179433573758725
+ ]
+}
+saved results/D7_posterior_std.png
+  D8: {
+ "energy_start_y_sweep1": 60644.72021019328,
+ "energy_start_zero_sweep1": 446222.6288452963,
+ "stationary_energy_mean": 60900.046745036154,
+ "stationary_energy_sd": 182.86457940445942,
+ "expected_stationary_energy": 60895.75673264482,
+ "u_map": 28127.756732644822,
+ "energy_kept_7a_mean": 60894.49083064073,
+ "settle_band_4sd": 731.4583176178377,
+ "both_settled_from_sweep": 4,
+ "settle_from_y": 1,
+ "settle_from_zero": 4,
+ "diff_at": [
+  {
+   "sweep": 1,
+   "abs_diff": 385577.908635103
+  },
+  {
+   "sweep": 2,
+   "abs_diff": 33163.890830537144
+  },
+  {
+   "sweep": 5,
+   "abs_diff": 410.8028107068603
+  },
+  {
+   "sweep": 10,
+   "abs_diff": 70.69218591706158
+  },
+  {
+   "sweep": 20,
+   "abs_diff": 14.654194105845818
+  },
+  {
+   "sweep": 50,
+   "abs_diff": 95.42990838899277
+  },
+  {
+   "sweep": 100,
+   "abs_diff": 208.66004500738927
+  }
+ ]
+}
+saved results/D8_energy_two_starts.png
+saved results/S1_mean_prior_vs_posterior.png
+[posterior_2color] reusing cached result (results/cache/posterior_2color.pt)
+  two-color comparison: {"stationary_energy_4color": 60891.743849803446, "stationary_energy_2color": 61133.257941525655, "expected": 60895.75673264482, "mean_sq_diag_diff_4color": 0.005531408112058361, "mean_sq_diag_diff_2color": 0.005635054911409454}
+
+saved results/numbers.json; total time 10.1 s
